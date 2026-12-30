@@ -306,8 +306,8 @@
         "en": "Family and team multi-device usage aggregator with zero-server LAN P2P Gossip (or optional Node / Cloudflare Hub): mounts natively in Powertools tabs with leaderboards, 5h/weekly shared quota pool estimation, and read-only native fallback."
       },
       "riskNote": {
-        "zh-CN": "社区独立维护。注册 127.0.0.1 令牌鉴权 Sidecar 与 Skill，经本地回环 CDP 以纯 DOM API 挂载顶栏标签（设 PTMOD_FU_DISABLE_INLINE=1 可关）。只读读取 Powertools 缓存/配额（剔除邮箱等身份字段）或在缺失时以只读模式兜底解析原生会话库；仅写自身 plugin_data 目录，绝不改 app.asar、Powertools 或读取钥匙串。默认开启局域网 P2P（UDP 41234 / TCP 18787，建议公共网络修改默认口令）；可选连接用户自配 Hub；仅在手动点击一键热更新时经 SHA-256 校验从局域网节点或本仓库 GitHub 拉取代码，无静默更新。",
-        "en": "Community-maintained. 127.0.0.1 token-auth Sidecar, Skill, and loopback CDP pure-DOM tab (PTMOD_FU_DISABLE_INLINE=1 disables). Reads Powertools caches or native DBs read-only (no PII/keyrings); writes only own plugin_data; never edits app.asar/Powertools. LAN P2P (customize default token on public Wi-Fi), optional Hub, manual-click SHA-256 update."
+        "zh-CN": "社区独立维护。127.0.0.1 令牌鉴权 Sidecar、Skill 与回环 CDP 纯 DOM 顶栏标签（PTMOD_FU_DISABLE_INLINE=1 可关）。只读 Powertools 缓存/配额（去 PII）或原生会话库；仅写 plugin_data，不碰 app.asar/Powertools/钥匙串。新装无默认口令且不监听；配自定义口令后按需监听 0.0.0.0（UDP 41234/TCP 18787），仅共享成员代号、小时/10m 聚合用量与匿名额度水位。默认仅手动从固定 GitHub Release（校验 SHA256SUMS）更新；局域网传包默认关闭，需强口令手动开启。",
+        "en": "Community-maintained. 127.0.0.1 auth Sidecar, Skill, loopback CDP DOM tab. Reads Powertools/native DBs read-only (no PII/keyrings); writes plugin_data only. No default token or LAN bind on fresh install; configured LAN listens on 0.0.0.0 (UDP 41234/TCP 18787), sharing alias, usage buckets, anon quotas. Fixed GitHub Release updates; LAN bundle off by default."
       },
       "legacyCompatible": false,
       "recommendedNaming": "agy-powertools-mods-*"
